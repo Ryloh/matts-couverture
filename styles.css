@@ -24,7 +24,7 @@
 }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; padding: 0; }
+html, body { margin: 0; padding: 0; overflow-x: hidden; max-width: 100%; }
 
 html { scroll-behavior: smooth; }
 
@@ -37,6 +37,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   text-wrap: pretty;
+  width: 100%;
 }
 
 a { color: inherit; }
@@ -427,6 +428,7 @@ section.bleed-sand { background: var(--bg-sand); }
 
 /* ── Reviews ─────────────────────────────────────────── */
 .reviews-grid { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 48px; align-items: center; }
+.reviews-grid > * { min-width: 0; }
 @media (max-width: 880px) { .reviews-grid { grid-template-columns: 1fr; gap: 32px; } }
 .rating-num {
   font-family: 'IBM Plex Serif', serif; font-weight: 600;
@@ -440,7 +442,7 @@ section.bleed-sand { background: var(--bg-sand); }
 .review-carousel { position: relative; }
 .review-track {
   display: flex; gap: 16px; overflow-x: auto;
-  scroll-snap-type: x mandatory; padding: 8px 0 16px; margin: 0 -8px;
+  scroll-snap-type: x mandatory; padding: 8px 0 16px;
   scrollbar-width: none;
 }
 .review-track::-webkit-scrollbar { display: none; }
@@ -451,7 +453,23 @@ section.bleed-sand { background: var(--bg-sand); }
   display: flex; flex-direction: column; gap: 12px;
   min-height: 200px;
 }
-@media (max-width: 720px) { .review-card { flex-basis: calc(100% - 16px); } }
+@media (max-width: 720px) {
+  .review-card {
+    flex: 0 0 calc(100vw - 56px);
+    width: calc(100vw - 56px);
+    min-width: calc(100vw - 56px);
+    max-width: calc(100vw - 56px);
+    min-height: 180px;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .review-track {
+    min-width: 0;
+    padding: 8px 0 16px;
+    margin: 0;
+  }
+  .review-quote { font-size: 15px; }
+}
 .review-stars { color: var(--star); letter-spacing: 2px; font-size: 14px; }
 .review-quote { font-family: 'IBM Plex Serif', serif; font-size: 17px; line-height: 1.5; color: var(--ink); flex: 1; }
 .review-author { font-size: 13px; color: var(--ink-3); display: flex; justify-content: space-between; }
@@ -533,14 +551,19 @@ section.bleed-sand { background: var(--bg-sand); }
 
 /* Header */
 @media (max-width: 720px) {
-  .hdr-logo-img { height: 46px; }
+  .hdr-logo-img { height: 64px; }
 }
 
 /* Hero */
+@media (max-width: 960px) {
+  .hero-img-wrap { min-height: 0; aspect-ratio: 4/3; }
+}
 @media (max-width: 720px) {
   .hero { padding-top: 40px; padding-bottom: 56px; }
   .hero .lede { font-size: 16px; }
-  .hero-img-wrap { min-height: 260px; }
+  .hero h1 { font-size: clamp(32px, 9vw, 48px); }
+  .hero-img-wrap { aspect-ratio: 3/2; min-height: 220px; }
+  .form-card { padding: 20px; }
 }
 @media (max-width: 480px) {
   .hero-ctas { flex-direction: column; }
@@ -557,11 +580,21 @@ section.bleed-sand { background: var(--bg-sand); }
   .form-grid.two { grid-template-columns: 1fr; }
 }
 
-/* Bande de réassurance — masquer séparateurs en wrap */
+/* Bande de réassurance — chips compacts qui wrappent sur mobile */
 @media (max-width: 760px) {
   .reassure-item + .reassure-item::before { display: none; }
-  .reassure-item { padding: 6px 14px; }
-  .reassure-row { gap: 4px 0; justify-content: flex-start; }
+  .reassure-row {
+    padding: 14px 0;
+    gap: 6px; flex-wrap: wrap;
+    justify-content: center;
+  }
+  .reassure-item {
+    padding: 6px 10px; background: #fff;
+    border: 1px solid var(--hairline); border-radius: 999px;
+    font-size: 11.5px; gap: 6px; flex: 0 0 auto;
+  }
+  .reassure-item .mark { width: 20px; height: 20px; flex-shrink: 0; font-size: 11px; }
+  .reassure-item .mark i { font-size: 12px !important; }
 }
 
 /* Badges hero */
@@ -597,12 +630,55 @@ section.bleed-sand { background: var(--bg-sand); }
 
 /* Footer logo */
 @media (max-width: 520px) {
-  .foot-logo-img { height: 52px; }
+  .foot-logo-img { height: 80px; }
 }
 
 /* Sticky bar — s'assure qu'elle ne déborde pas */
 @media (max-width: 360px) {
   .sticky-bar .btn { font-size: 14px; padding: 0 14px; }
+}
+
+/* Header mobile — logo + bouton tél visibles */
+@media (max-width: 720px) {
+  .hdr-row { gap: 12px; }
+  .hdr-logo-img { height: 64px; }
+  .hdr-cta .hdr-phone {
+    width: 40px; height: 40px; justify-content: center;
+    background: var(--accent); color: #fff; border-radius: 999px;
+  }
+  .hdr-cta .hdr-phone .phone-label { display: none; }
+}
+
+/* Foot-bottom — éviter overflow texte SIRET/RGE */
+@media (max-width: 600px) {
+  .foot-bottom { flex-direction: column; align-items: flex-start; font-size: 11.5px; }
+  .foot-bottom span { word-break: break-word; }
+}
+
+/* Map — labels qui peuvent déborder */
+.map { overflow: hidden; }
+
+/* Carousel controls visibles sur mobile */
+@media (max-width: 720px) {
+  .carousel-controls { justify-content: center; }
+}
+
+/* CTA Band — meta sur 1 colonne */
+@media (max-width: 720px) {
+  .cta-band-meta { font-size: 12px; gap: 10px; }
+  .cta-band-sub { font-size: 15px; }
+}
+
+/* Foot grid spacing */
+@media (max-width: 520px) {
+  .foot { padding: 56px 0 24px; }
+  .foot-brand p { max-width: 100%; }
+}
+
+/* Form-card sur très petit écran */
+@media (max-width: 380px) {
+  .form-head { flex-wrap: wrap; gap: 4px; }
+  .form-eyebrow { font-size: 10px; }
 }
 
 /* Section heads */

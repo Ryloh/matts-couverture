@@ -527,6 +527,95 @@ section.bleed-sand { background: var(--bg-sand); }
 @media (max-width: 720px) { .sticky-bar { display: flex; } body { padding-bottom: 80px; } }
 .sticky-bar .btn { flex: 1; height: 56px; box-shadow: var(--shadow-3); }
 
+/* ════════════════════════════════════════════════════════
+   RESPONSIVE MOBILE — correctifs complets
+   ════════════════════════════════════════════════════════ */
+
+/* Header */
+@media (max-width: 720px) {
+  .hdr-logo-img { height: 46px; }
+}
+
+/* Hero */
+@media (max-width: 720px) {
+  .hero { padding-top: 40px; padding-bottom: 56px; }
+  .hero .lede { font-size: 16px; }
+  .hero-img-wrap { min-height: 260px; }
+}
+@media (max-width: 480px) {
+  .hero-ctas { flex-direction: column; }
+  .hero-ctas .btn { width: 100%; justify-content: center; }
+}
+
+/* Quote row */
+@media (max-width: 720px) {
+  .quote-row { font-size: 15px; }
+}
+
+/* Form — code postal + téléphone en 1 colonne sur très petits écrans */
+@media (max-width: 480px) {
+  .form-grid.two { grid-template-columns: 1fr; }
+}
+
+/* Bande de réassurance — masquer séparateurs en wrap */
+@media (max-width: 760px) {
+  .reassure-item + .reassure-item::before { display: none; }
+  .reassure-item { padding: 6px 14px; }
+  .reassure-row { gap: 4px 0; justify-content: flex-start; }
+}
+
+/* Badges hero */
+@media (max-width: 480px) {
+  .badges { gap: 6px; }
+  .badge { font-size: 12px; height: 30px; }
+}
+
+/* Avant/Après — filtres */
+@media (max-width: 480px) {
+  .ba-chip { height: 32px; padding: 0 10px; font-size: 12px; }
+}
+
+/* Zone check — input + bouton stackés */
+@media (max-width: 600px) {
+  .zone-check { flex-direction: column; }
+  .zone-check input { width: 100%; }
+  .zone-check .btn { width: 100%; }
+}
+
+/* Rating — chiffre 4,9 trop grand sur mobile */
+@media (max-width: 600px) {
+  .rating-num { font-size: clamp(72px, 20vw, 96px); }
+}
+
+/* CTA Band — boutons stackés */
+@media (max-width: 560px) {
+  .cta-band-btns { flex-direction: column; align-items: stretch; }
+  .cta-band-btns .btn { width: 100%; }
+  .cta-band-title { font-size: clamp(28px, 7vw, 40px); }
+  .cta-band-meta { flex-direction: column; gap: 8px; align-items: center; }
+}
+
+/* Footer logo */
+@media (max-width: 520px) {
+  .foot-logo-img { height: 52px; }
+}
+
+/* Sticky bar — s'assure qu'elle ne déborde pas */
+@media (max-width: 360px) {
+  .sticky-bar .btn { font-size: 14px; padding: 0 14px; }
+}
+
+/* Section heads */
+@media (max-width: 720px) {
+  .section-head { margin-bottom: 32px; }
+  .section-head .sub { font-size: 16px; }
+}
+
+/* Stats */
+@media (max-width: 480px) {
+  .stat { padding: 28px 20px; }
+}
+
 /* ── Misc utilities ──────────────────────────────────── */
 .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 24px; }
 .muted { color: var(--ink-3); }
